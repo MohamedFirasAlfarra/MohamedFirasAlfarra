@@ -12,11 +12,106 @@
   body {
     font-family: 'Inter', sans-serif;
   }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: linear-gradient(to bottom, #FAF8F5, #E8E6E3);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #0B3E1B, #EA7200);
+    border-radius: 10px;
+    border: 3px solid #FAF8F5;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #0B3E1B, #EA7200);
+  }
+
+  /* Dark mode scrollbar */
+  .dark ::-webkit-scrollbar-track {
+    background: linear-gradient(to bottom, #07171A, #0B3E1B);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #0B3E1B, #EA7200);
+    border: 3px solid #07171A;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #0B3E1B, #EA7200);
+  }
+
+  /* Social Media Icons Colors and Effects */
+  .social-icon-whatsapp {
+    color: #25D366 !important;
+  }
+  .social-icon-whatsapp:hover {
+    text-shadow: 0 0 20px rgba(37, 211, 102, 0.6), 0 0 40px rgba(37, 211, 102, 0.4);
+    transform: scale(1.1);
+  }
+
+  .social-icon-instagram {
+    color: #E4405F !important;
+  }
+  .social-icon-instagram:hover {
+    text-shadow: 0 0 20px rgba(228, 64, 95, 0.6), 0 0 40px rgba(228, 64, 95, 0.4);
+    transform: scale(1.1);
+  }
+
+  .social-icon-linkedin {
+    color: #0077B5 !important;
+  }
+  .social-icon-linkedin:hover {
+    text-shadow: 0 0 20px rgba(0, 119, 181, 0.6), 0 0 40px rgba(0, 119, 181, 0.4);
+    transform: scale(1.1);
+  }
+
+  .social-icon-github {
+    color: #333333 !important;
+  }
+  .dark .social-icon-github {
+    color: #ffffff !important;
+  }
+  .social-icon-github:hover {
+    text-shadow: 0 0 20px rgba(51, 51, 51, 0.6), 0 0 40px rgba(51, 51, 51, 0.4);
+    transform: scale(1.1);
+  }
+  .dark .social-icon-github:hover {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 40px rgba(255, 255, 255, 0.4);
+  }
+
+  /* Social icon container hover effects */
+  .social-icon-container:hover .social-icon-whatsapp {
+    text-shadow: 0 0 20px rgba(37, 211, 102, 0.6), 0 0 40px rgba(37, 211, 102, 0.4);
+  }
+  .social-icon-container:hover .social-icon-instagram {
+    text-shadow: 0 0 20px rgba(228, 64, 95, 0.6), 0 0 40px rgba(228, 64, 95, 0.4);
+  }
+  .social-icon-container:hover .social-icon-linkedin {
+    text-shadow: 0 0 20px rgba(0, 119, 181, 0.6), 0 0 40px rgba(0, 119, 181, 0.4);
+  }
+  .social-icon-container:hover .social-icon-github {
+    text-shadow: 0 0 20px rgba(51, 51, 51, 0.6), 0 0 40px rgba(51, 51, 51, 0.4);
+  }
+  .dark .social-icon-container:hover .social-icon-github {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 40px rgba(255, 255, 255, 0.4);
+  }
 }
 
 @layer utilities {
   .animate-fade-in-up {
     animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
     opacity: 0;
   }
 
@@ -43,6 +138,15 @@
     }
   }
 
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
   @keyframes blob {
     0%, 100% {
       transform: translate(0, 0) scale(1);
@@ -53,5 +157,192 @@
     66% {
       transform: translate(-20px, 20px) scale(0.9);
     }
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 20s linear infinite;
+  }
+
+  /* Custom Button Style with Shimmer Effect */
+  .btn-primary {
+    position: relative;
+    background: linear-gradient(135deg, #EA7200 0%, #FFB800 50%, #EA7200 100%);
+    background-size: 200% 200%;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(234, 114, 0, 0.3);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  .btn-primary:hover::before {
+    left: 100%;
+  }
+
+  .btn-primary:hover {
+    background-position: 100% 100%;
+    box-shadow: 0 6px 25px rgba(234, 114, 0, 0.5);
+    transform: translateY(-2px);
+  }
+
+  /* Icon Button Style */
+  .icon-btn {
+    position: relative;
+    background: linear-gradient(135deg, #EA7200 0%, #FFB800 50%, #EA7200 100%);
+    background-size: 200% 200%;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(234, 114, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  .icon-btn:hover::before {
+    left: 100%;
+  }
+
+  .icon-btn:hover {
+    background-position: 100% 100%;
+    box-shadow: 0 6px 25px rgba(234, 114, 0, 0.5);
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  /* Circular Icon Button */
+  .icon-btn-circle {
+    border-radius: 50%;
+  }
+
+  .btn-primary.icon-btn-circle {
+    border-radius: 50%;
+    padding: 10px;
+  }
+
+  /* Shimmer Animation for Social Icons */
+  .social-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .social-shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
+
+  .social-shimmer:hover::before {
+    left: 100%;
+  }
+
+  /* Preserve social icon colors on icon buttons */
+  .icon-btn .social-icon-whatsapp,
+  .icon-btn .social-icon-instagram,
+  .icon-btn .social-icon-linkedin,
+  .icon-btn .social-icon-github {
+    color: white !important;
+  }
+
+  /* Icon button with original icon colors */
+  .icon-btn-colored {
+    position: relative;
+    background: linear-gradient(135deg, #EA7200 0%, #FFB800 50%, #EA7200 100%);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(234, 114, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-btn-colored::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  .icon-btn-colored:hover::before {
+    left: 100%;
+  }
+
+  .icon-btn-colored:hover {
+    background-position: 100% 100%;
+    box-shadow: 0 6px 25px rgba(234, 114, 0, 0.5);
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  .icon-btn-colored-circle {
+    border-radius: 50%;
   }
 }

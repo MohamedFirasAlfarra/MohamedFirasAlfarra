@@ -1,21 +1,27 @@
-import { ExternalLink, Github, Code2, Smartphone, Shield, Filter } from 'lucide-react';
+import { ExternalLink, Github, Code2, Smartphone, Shield, Filter, Grid3x3, Sparkles, Star, Layers } from 'lucide-react';
 import { useState } from 'react';
-import haircutImg from "../asset/HairCut.jpg";
-import sportsClubImg from "../asset/SportsClub.png";
-import baddarFurnitureImg from "../asset/baddarfurniture.jpg";
-import familyCareImg from "../asset/familycare.png";
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import ymediaImg from "../asset/ymedia.jpg";
 import devixaacademy from "../asset/devixaacademy.jpg";
 import Zenomix from "../asset/Zenomix.jpg";
-import BasicNetworkSetup from "../asset/BasicNetworkSetup.jpg";
-import RouterConfigurationLab from "../asset/RouterConfigurationLab.jpg";
 import park4NightImg from "../asset/Park4Night.png";
 import ubookImg from "../asset/UBook.png";
+import zugaraImg from "../asset/zugara.png";
 
 export const Projects = () => {
-  const [activeFilter, setActiveFilter] = useState('all');
+  const [headerRef, headerVisible] = useScrollAnimation(0.1);
+  const [projectsRef, projectsVisible] = useScrollAnimation(0.05);
 
   const projects = [
+   {
+    title: 'Zugara',
+    description: 'Vue.js, TailwindCss | Zugara accompanies you with removals, household clearances and decluttering with the utmost discretion, a binding fixed price guarantee and full liability. Reliable, clean and with a personal touch.',
+    image: zugaraImg,
+    tags: ['Vue.js', 'TailwindCss'],
+    liveUrl: 'https://mohamedfirasalfarra.github.io/Zugara/',
+    category: 'web',
+    featured: true,
+  },
    {
     title: 'ymediaDesign',
     description: 'React.js, Tailwind CSS, Supabase | Team of passionate creatives dedicated to helping brands thrive in the digital world through innovative design and strategic thinking.',
@@ -23,6 +29,7 @@ export const Projects = () => {
     tags: ['React.js', 'TailwindCss', 'Supabase'],
     liveUrl: 'https://ymedia.design',
     category: 'web',
+    featured: true,
   },
   {
     title: 'Devixa Academy',
@@ -31,6 +38,7 @@ export const Projects = () => {
     tags: ['React.js', 'TailwindCss', 'Supabase'],
     liveUrl: 'https://devixaacademy.vercel.app/',
     category: 'web',
+    featured: true,
   },
   {
     title: 'Zenomix',
@@ -39,41 +47,8 @@ export const Projects = () => {
     tags: ['React.js', 'TailwindCss'],
     liveUrl: 'https://zenomix.de/',
     category: 'web',
+    featured: true,
   },
-  {
-    title: 'FamilyCare',
-    description: 'Nuxt.js, Bootstrap | E-commerce platform for beauty, hair, and skincare products, designed for smooth shopping experience and responsive UI.',
-    image: familyCareImg,
-    tags: ['Nuxt.js', 'Bootstrap', 'Node.js'],
-    liveUrl: 'https://familycareuae.net',
-    category: 'web',
-  },
-  {
-    title: 'HairCut',
-    description: 'React.js, TailwindCSS | Responsive barbershop booking website with multiple service sections (VIP, classic, skincare, bridal). Improved booking flow and usability across devices.',
-    image: haircutImg,
-    tags: ['React', 'JavaScript', 'Supabase', 'TailwindCss'],
-    liveUrl: 'https://mohamedfirasalfarra.github.io/EliteCuts/',
-    category: 'web',
-  },
-  {
-    title: 'Sports Club',
-    description: 'React.js, TailwindCSS | Fitness and bodybuilding website featuring workouts, nutrition plans, Zumba, and slimming/bulking programs.',
-    image: sportsClubImg,
-    tags: ['React', 'JavaScript', 'Supabase', 'TailwindCss'],
-    liveUrl: 'https://mohamedfirasalfarra.github.io/Body-Building/',
-    category: 'web',
-  },
-  {
-    title: 'baddarfurniture',
-    description: 'Nuxt.js, Bootstrap | Corporate furniture website for a UAE-based company. Built responsive UI with elegant design aligned to brand identity.',
-    image: baddarFurnitureImg,
-    tags: ['Nuxt.js', 'Bootstrap', 'Node.js'],
-    liveUrl: 'https://baddarfurniture.com/',
-    category: 'web',
-  },
- 
- 
   {
     title: 'Park4Night',
     description: 'Flutter/Dart | Mobile app helping vanlifers, campers, and RV users find parking and camping spots with an intuitive interface.',
@@ -81,6 +56,7 @@ export const Projects = () => {
     tags: ['Flutter', 'Dart', 'Supabase'],
     liveUrl: '#',
     category: 'mobile',
+    featured: true,
   },
   {
     title: 'UBook',
@@ -89,6 +65,7 @@ export const Projects = () => {
     tags: ['Flutter', 'Dart'],
     liveUrl: '#',
     category: 'mobile',
+    featured: true,
   },
   {
     title: 'IT Support Portfolio',
@@ -97,93 +74,62 @@ export const Projects = () => {
     tags: ['Windows Server','Active Directory','DNS','DHCP'],
     liveUrl: '#',
     category: 'it-support',
-  },
-  {
-    title: 'Network Lab Setup',
-    description: 'Cisco Packet Tracer, VMware | Complete network lab simulation with routing, switching, and virtualization for enterprise environments.',
-    image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800',
-    tags: ['Cisco Packet Tracer','Networking'],
-    liveUrl: '#',
-    category: 'it-support',
-  },
-  {
-    title: 'Basic Network Setup',
-    description: 'Cisco Packet Tracer | Simple network topology with PCs connected through switches, basic IP addressing and connectivity testing.',
-    image: BasicNetworkSetup,
-    tags: ['Cisco Packet Tracer','Basic Networking','IP Configuration'],
-    liveUrl: '#',
-    category: 'it-support',
-  },
-  {
-    title: 'Router Configuration Lab',
-    description: 'Cisco Packet Tracer | Basic router setup with static routing.',
-    image: RouterConfigurationLab,
-    tags: ['Cisco Packet Tracer','Router Configuration','Static Routing'],
-    liveUrl: '#',
-    category: 'it-support',
+    featured: true,
   },
 ];
 
-  const filters = [
-    { id: 'all', label: 'All Projects', icon: Filter },
-    { id: 'web', label: 'Web Development', icon: Code2 },
-    { id: 'mobile', label: 'Mobile Apps', icon: Smartphone },
-    { id: 'it-support', label: 'IT Support', icon: Shield },
-  ];
+  const filteredProjects = projects;
 
-  const filteredProjects = activeFilter === 'all'
-    ? projects
-    : projects.filter(project => project.category === activeFilter);
-
+  const handleViewAll = () => {
+    window.location.href = '/all-projects';
+  };
 
   return (
-    <section id="projects" className="py-20 bg-gray-50 dark:bg-gray-800 transition-colors duration-300">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-12 animate-fade-in-up">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-            Featured Projects
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600 mx-auto mb-6"></div>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Here are some of my recent projects that showcase my skills and passion for development
-          </p>
+    <section id="projects" className="relative py-20 bg-zugara-cream dark:bg-zugara-dark transition-colors duration-300 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-zugara-green/20 via-zugara-orange/10 to-zugara-brown/20 dark:from-zugara-green/10 dark:via-zugara-orange/5 dark:to-zugara-brown/10 rounded-full blur-xl md:blur-3xl animate-blob"></div>
+        <div className="absolute -bottom-1/2 -right-1/2 w-full h-full bg-gradient-to-tl from-zugara-brown/20 via-zugara-green/10 to-zugara-orange/20 dark:from-zugara-brown/10 dark:via-zugara-green/5 dark:to-zugara-orange/10 rounded-full blur-xl md:blur-3xl animate-blob animation-delay-2000"></div>
+        <div className="absolute top-1/2 left-1/3 w-40 h-40 md:w-64 md:h-64 bg-gradient-to-r from-zugara-orange/10 to-zugara-brown/10 dark:from-zugara-orange/5 dark:to-zugara-brown/5 rounded-full blur-lg md:blur-2xl animate-blob animation-delay-4000"></div>
+      </div>
+      <div className="container mx-auto px-6 relative z-10">
+        <div ref={headerRef} className={`text-center mb-12 ${headerVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
+          <div className="relative">
+            {/* Decorative Elements */}
+            <div className="absolute -top-10 -left-10 w-20 h-20 bg-gradient-to-r from-zugara-green/20 to-zugara-orange/20 rounded-full blur-2xl"></div>
+            <div className="absolute -top-5 -right-5 w-16 h-16 bg-gradient-to-r from-zugara-orange/20 to-zugara-brown/20 rounded-full blur-xl"></div>
+
+            <div className="relative text-center">
+              {/* Icon Badge */}
+              <div className="inline-flex items-center justify-center gap-3 mb-6 px-6 py-3 bg-gradient-to-r from-zugara-green/10 to-zugara-orange/10 dark:from-zugara-green/10 dark:to-zugara-orange/10 rounded-full border border-zugara-green/30 dark:border-zugara-orange/30 backdrop-blur-sm">
+                <Star className="w-6 h-6 text-zugara-green dark:text-zugara-orange" />
+                <Sparkles className="w-5 h-5 text-zugara-orange dark:text-zugara-orange animate-pulse" />
+                <Layers className="w-6 h-6 text-zugara-orange dark:text-zugara-orange" />
+              </div>
+
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-zugara-dark dark:text-zugara-cream">
+                <span className="bg-gradient-to-r from-zugara-brown via-zugara-orange to-zugara-green dark:from-zugara-orange dark:via-zugara-green dark:to-zugara-brown bg-clip-text text-transparent">
+                  Featured Projects
+                </span>
+              </h2>
+
+              <div className="flex items-center justify-center gap-3 mb-6">
+                <div className="h-1 w-16 bg-gradient-to-r from-zugara-green to-zugara-orange rounded-full"></div>
+                <div className="w-3 h-3 bg-gradient-to-r from-zugara-orange to-zugara-brown rounded-full animate-pulse"></div>
+                <div className="h-1 w-16 bg-gradient-to-r from-zugara-orange to-zugara-brown rounded-full"></div>
+              </div>
+
+              <p className="text-lg md:text-xl text-zugara-brown dark:text-zugara-cream/80 max-w-4xl mx-auto leading-relaxed">
+                Here are some of my featured projects that showcase my skills and passion for development
+              </p>
+            </div>
+          </div>
         </div>
 
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12 animate-fade-in-up">
-          {filters.map((filter, index) => {
-            const Icon = filter.icon;
-            return (
-              <button
-                key={filter.id}
-                onClick={() => setActiveFilter(filter.id)}
-                className={`group relative px-6 py-3 rounded-xl font-semibold transition-all duration-300 flex items-center gap-2 animate-fade-in-up ${
-                  activeFilter === filter.id
-                    ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/30 scale-105'
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 hover:scale-105'
-                }`}
-                style={{ animationDelay: `${(index + 2) * 100}ms` }}
-              >
-                <Icon
-                  className={`w-5 h-5 transition-transform duration-300 ${
-                    activeFilter === filter.id ? 'scale-110' : 'group-hover:scale-110'
-                  }`}
-                />
-                <span>{filter.label}</span>
-                {activeFilter === filter.id && (
-                  <span className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-white/50 rounded-full animate-pulse"></span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8" key={activeFilter}>
+        <div ref={projectsRef} className={`grid md:grid-cols-2 lg:grid-cols-3 gap-8 ${projectsVisible ? 'animate-fade-in-up' : 'opacity-0}'}`}>
           {filteredProjects.map((project, index) => (
             <div
               key={project.title}
-              className="group bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 animate-fade-in-up"
-              style={{ animationDelay: `${index * 100}ms` }}
+              className="group bg-white dark:bg-zugara-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
             >
               <div className="relative overflow-hidden h-48">
                 <img
@@ -191,30 +137,37 @@ export const Projects = () => {
                   alt={project.title}
                   className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
                 />
+                {project.featured && (
+                  <div className="absolute top-3 left-3 px-3 py-1 bg-gradient-to-r from-zugara-green to-zugara-orange text-white text-xs font-bold rounded-full shadow-lg">
+                    Featured
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4 gap-4">
                   <a
                     href={project.liveUrl}
-                    className="p-2 bg-white rounded-full hover:bg-blue-600 hover:text-white transition-colors"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 bg-white rounded-full hover:bg-zugara-orange hover:text-white transition-colors"
                     aria-label="View live project"
                   >
                     <ExternalLink size={20} />
                   </a>
-              
+
                 </div>
               </div>
 
               <div className="p-6">
-                <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">
+                <h3 className="text-xl font-bold mb-2 text-zugara-dark dark:text-zugara-cream">
                   {project.title}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+                <p className="text-zugara-brown dark:text-zugara-cream/80 mb-4 line-clamp-2">
                   {project.description}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map(tag => (
                     <span
                       key={tag}
-                      className="px-3 py-1 text-sm bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full"
+                      className="px-3 py-1 text-sm bg-zugara-green/10 dark:bg-zugara-orange/20 text-zugara-green dark:text-zugara-orange rounded-full"
                     >
                       {tag}
                     </span>
@@ -224,7 +177,35 @@ export const Projects = () => {
             </div>
           ))}
         </div>
+
+        {/* View All Button */}
+        <div className="text-center mt-12">
+          <button
+            onClick={handleViewAll}
+            className="btn-primary group flex items-center justify-center gap-2 mx-auto"
+          >
+            <Grid3x3 className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" />
+            <span>View All Projects</span>
+          </button>
+        </div>
       </div>
+      <style>{`
+        @keyframes blob {
+          0% { transform: translate(0px, 0px) scale(1); }
+          33% { transform: translate(20px, -30px) scale(1.1); }
+          66% { transform: translate(-10px, 10px) scale(0.9); }
+          100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+      `}</style>
     </section>
   );
 };

@@ -1,127 +1,201 @@
-import { ArrowDown, Download, Sparkles } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowDown, Download, Sparkles, Github, Linkedin, Instagram, Briefcase, Code2, Zap, User } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
 import profileImage from "../asset/222.png";
 
 export const Hero = () => {
   const [isDownloading, setIsDownloading] = useState(false);
+  const [typedText, setTypedText] = useState('');
+  const [isTyping, setIsTyping] = useState(true);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const fullText = "Senior Front-End Developer & IT Infrastructure Specialist";
+  const typingRef = useRef({ index: 0, isDeleting: false });
+
+  useEffect(() => {
+    let interval;
+
+    const typeNextChar = () => {
+      const { index, isDeleting: deleting } = typingRef.current;
+
+      if (!deleting) {
+        if (index < fullText.length) {
+          setTypedText(fullText.slice(0, index + 1));
+          typingRef.current.index = index + 1;
+          interval = setTimeout(typeNextChar, 50);
+        } else {
+          setIsTyping(false);
+          setTimeout(() => {
+            setIsDeleting(true);
+            setIsTyping(true);
+            typingRef.current.isDeleting = true;
+          }, 2000);
+        }
+      } else {
+        if (index > 0) {
+          setTypedText(fullText.slice(0, index - 1));
+          typingRef.current.index = index - 1;
+          interval = setTimeout(typeNextChar, 30);
+        } else {
+          setIsDeleting(false);
+          setIsTyping(true);
+          typingRef.current.isDeleting = false;
+          interval = setTimeout(typeNextChar, 500);
+        }
+      }
+    };
+
+    typeNextChar();
+
+    return () => {
+      if (interval) clearTimeout(interval);
+    };
+  }, []);
 
   const handleDownloadCV = () => {
     setIsDownloading(true);
-    
-    const pdfUrl = '/MohamedFirasAlfarra/Front-End_CV.pdf';
-    const link = document.createElement('a');
-    link.href = pdfUrl;
-    link.download = 'Front-End_CV.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    
+    window.open('/CV-MohamedFirasAlfarra.pdf', '_blank');
     setTimeout(() => setIsDownloading(false), 2000);
   };
 
+  const socialLinks = [
+    { icon: Github, href: 'https://github.com/MohamedFirasAlfarra', label: 'GitHub' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/mohamedfirasalfarra', label: 'LinkedIn' },
+    { icon: Instagram, href: 'https://www.instagram.com/code.withfiras?igsh=MW1nODFydmc2aThpOQ==', label: 'Instagram' },
+  ];
+
+  const stats = [
+    { icon: Briefcase, value: '3+', label: 'Years Experience' },
+    { icon: Code2, value: '13+', label: 'Projects Completed' },
+    { icon: Zap, value: '6+', label: 'Technologies' },
+  ];
+
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 transition-colors duration-300">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-blue-400/20 via-purple-400/10 to-cyan-400/20 dark:from-blue-600/10 dark:via-purple-600/5 dark:to-cyan-600/10 rounded-full blur-xl md:blur-3xl animate-blob"></div>
-        <div className="absolute -bottom-1/2 -right-1/2 w-full h-full bg-gradient-to-tl from-cyan-400/20 via-blue-400/10 to-purple-400/20 dark:from-cyan-600/10 dark:via-blue-600/5 dark:to-purple-600/10 rounded-full blur-xl md:blur-3xl animate-blob animation-delay-2000"></div>
-        <div className="absolute top-1/2 left-1/3 w-40 h-40 md:w-64 md:h-64 bg-gradient-to-r from-purple-400/10 to-pink-400/10 dark:from-purple-600/5 dark:to-pink-600/5 rounded-full blur-lg md:blur-2xl animate-blob animation-delay-4000"></div>
+    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-zugara-cream dark:bg-zugara-dark transition-colors duration-300">
+      {/* Background Grid Pattern */}
+      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.02]">
+        <div className="absolute inset-0" style={{
+          backgroundImage: `linear-gradient(to right, #808080 1px, transparent 1px), linear-gradient(to bottom, #808080 1px, transparent 1px)`,
+          backgroundSize: '50px 50px'
+        }}></div>
       </div>
 
+      {/* Gradient Blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(3)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-1 md:w-2 md:h-2 bg-blue-400/20 dark:bg-cyan-400/20 rounded-full animate-float"
-            style={{
-              left: `${15 + i * 20}%`,
-              top: `${10 + i * 15}%`,
-              animationDelay: `${i * 0.5}s`,
-            }}
-          />
-        ))}
-        {[...Array(3)].map((_, i) => (
-          <div
-            key={i + 5}
-            className="absolute w-1 h-1 md:w-1 md:h-1 bg-cyan-400/20 dark:bg-blue-400/20 rounded-full animate-float"
-            style={{
-              right: `${15 + i * 20}%`,
-              bottom: `${10 + i * 15}%`,
-              animationDelay: `${i * 0.7}s`,
-            }}
-          />
-        ))}
+        <div className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-zugara-green/15 via-zugara-orange/10 to-zugara-brown/15 dark:from-zugara-green/10 dark:via-zugara-orange/5 dark:to-zugara-brown/10 rounded-full blur-3xl animate-blob"></div>
+        <div className="absolute -bottom-1/2 -right-1/2 w-full h-full bg-gradient-to-tl from-zugara-brown/15 via-zugara-green/10 to-zugara-orange/15 dark:from-zugara-brown/10 dark:via-zugara-green/5 dark:to-zugara-orange/10 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-8 lg:gap-12 xl:gap-20">
-          <div className="flex-1 w-full text-center lg:text-left animate-fade-in-up mt-10 lg:mt-0">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mt-20 mb-3 md:mb-4">
-              <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 dark:from-blue-400 dark:via-purple-400 dark:to-cyan-400 
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 xl:gap-20">
+          {/* Left Content */}
+          <div className="flex-1 w-full text-center lg:text-left animate-fade-in-up order-2 lg:order-1 mt-10 lg:mt-0">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-3 md:mb-4 mt-8 sm:mt-10">
+              <span className="bg-gradient-to-r from-zugara-green via-zugara-orange to-zugara-brown dark:from-zugara-green dark:via-zugara-orange dark:to-zugara-brown
               bg-clip-text text-transparent">
                 Hi, I'm
               </span>
               <br />
-              <span className="bg-gradient-to-r from-blue-600 to-cyan-600 dark:from-blue-400 dark:to-cyan-400 bg-clip-text text-transparent">
+              <span className="text-zugara-brown dark:text-gray-300">
                 Mohamed Firas Alfarra
               </span>
             </h1>
-            
-            <p className="text-lg sm:text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-4 md:mb-6 font-medium">
-              IT Support | Help Desk | Networking | Windows Server | Front-End Developer | UI/UX Designer
+
+            <p className="text-lg sm:text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-4 md:mb-6 font-medium min-h-[2.5rem] sm:min-h-[3rem] md:min-h-[3.5rem]">
+              <span className="bg-gradient-to-r from-zugara-green to-zugara-orange dark:from-zugara-green dark:to-zugara-orange bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(232,128,0,0.3)] dark:drop-shadow-[0_0_12px_rgba(255,136,0,0.4)]">
+                {typedText}
+              </span>
+              <span className={`inline-block w-0.5 h-6 sm:h-7 md:h-8 bg-zugara-green dark:bg-zugara-orange ml-1 ${isTyping ? 'animate-pulse' : 'opacity-0'}`}></span>
             </p>
-            
+
             <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-6 md:mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              I specialize in creating modern web applications with focus on performance, 
-              accessibility, and seamless user experiences. Let's build something amazing together!
+              Crafting high-performance, scalable web applications with 3+ years of professional experience in React.js, Next.js, and modern web technologies. Specialized in IT infrastructure, networking, and Windows Server administration.
             </p>
-            
-            <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4 justify-center lg:justify-start">
+
+            {/* Buttons */}
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4 justify-center lg:justify-start mb-8">
               <a
                 href="#projects"
-                className="group px-6 py-3 md:px-8 md:py-3.5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-lg md:rounded-xl font-semibold hover:shadow-lg md:hover:shadow-xl hover:shadow-blue-500/25 dark:shadow-blue-500/10 hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
+                className="btn-primary group flex items-center justify-center gap-2"
               >
                 <span>View My Work</span>
                 <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
               </a>
 
+              <button
+                onClick={handleDownloadCV}
+                disabled={isDownloading}
+                className="group flex items-center justify-center gap-2 px-6 py-3 bg-white dark:bg-zugara-dark border-2 border-zugara-green dark:border-zugara-orange text-zugara-green dark:text-zugara-orange rounded-xl font-semibold hover:bg-zugara-green/10 dark:hover:bg-zugara-orange/10 hover:shadow-lg hover:shadow-zugara-green/20 dark:hover:shadow-zugara-orange/20 transition-all duration-300 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+              >
+                <Download className={`w-4 h-4 ${isDownloading ? 'animate-bounce' : 'group-hover:animate-bounce'}`} />
+                <span>{isDownloading ? 'Downloading...' : 'Download CV'}</span>
+              </button>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-3 justify-center lg:justify-start">
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-icon-container social-shimmer group relative flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-white dark:bg-zugara-dark border-2 border-zugara-green dark:border-zugara-orange rounded-full shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110"
+                    aria-label={social.label}
+                  >
+                    <Icon className={`w-5 h-5 sm:w-6 sm:h-6 ${
+                      social.label === 'Instagram' ? 'social-icon-instagram' :
+                      social.label === 'LinkedIn' ? 'social-icon-linkedin' :
+                      social.label === 'GitHub' ? 'social-icon-github' : ''
+                    }`} />
+                  </a>
+                );
+              })}
+            </div>
+
+            {/* Stats */}
+            <div className="flex flex-wrap justify-center lg:justify-start gap-4 sm:gap-6 mt-6 sm:mt-8 pt-6 sm:pt-8 pb-4 sm:pb-0 border-t border-zugara-brown/20 dark:border-zugara-orange/20">
+              {stats.map((stat, index) => {
+                const Icon = stat.icon;
+                return (
+                  <div key={index} className="flex items-center gap-2 sm:gap-3 min-w-[120px] sm:min-w-[140px]">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-zugara-green/10 dark:bg-zugara-orange/10 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-zugara-green dark:text-zugara-orange" />
+                    </div>
+                    <div className="text-left">
+                      <div className="text-base sm:text-lg md:text-xl font-bold text-zugara-dark dark:text-zugara-cream">{stat.value}</div>
+                      <div className="text-[10px] sm:text-xs md:text-sm text-zugara-brown dark:text-zugara-cream/70">{stat.label}</div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          <div className="flex-1 w-full flex justify-center lg:justify-end order-first lg:order-last">
+          {/* Right Content - Image */}
+          <div className="flex-1 w-full flex justify-center lg:justify-end order-1 lg:order-last">
             <div className="relative animate-fade-in-up animation-delay-200">
               <div className="relative">
-                <div className="flex-1 w-full flex justify-center lg:justify-end lg:items-end h-[600px] lg:h-[calc(100vh-100px)] mt-8 lg:mt-0">
-            <div className="relative w-full h-full max-w-[600px] max-h-[850px]">
-             <img
-                src={profileImage}
-                alt="Mohamed Firas Alfarra - Frontend Developer"
-                className="w-full h-full object-cover object-center rounded-l-[40px] lg:rounded-l-[60px] drop-shadow-md"
-                style={{filter : "dropshadow"}}
-              />
+                <div className="flex-1 w-full flex justify-center lg:justify-end lg:items-center h-[500px] lg:h-[calc(100vh-100px)] mt-[35px] lg:mt-0">
+                  <div className="relative w-full h-full max-w-[550px] max-h-[550px] flex items-center justify-center">
+                    {/* Circular Frame with Gradient Border */}
+                    <div className="relative w-[400px] h-[400px] sm:w-[450px] sm:h-[450px] md:w-[520px] md:h-[520px] rounded-full overflow-hidden shadow-2xl" style={{
+                      background: 'linear-gradient(to right, #228B22, #FF8C00, #FF8C00, #228B22)',
+                      padding: '4px'
+                    }}>
+                      <div className="relative w-full h-full rounded-full overflow-hidden bg-zugara-cream dark:bg-zugara-dark">
+                        <img
+                          src={profileImage}
+                          alt="Mohamed Firas Alfarra - Frontend Developer"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
 
-            </div>
-          </div>
-              </div>
-
-              <div className="absolute -inset-3 md:-inset-4 lg:-inset-6 border-2 border-dashed border-blue-400/20 dark:border-blue-500/10 rounded-full animate-spin-slow"></div>
-              
-              <div className="absolute -top-4 -right-4 md:-top-6 md:-right-6 lg:-top-8 lg:-right-8 w-20 h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 xl:w-40 xl:h-40 border-2 md:border-3 lg:border-4 border-blue-400/20 dark:border-blue-500/15 rounded-full animate-spin-slow">
-                <div className="absolute inset-3 md:inset-4 lg:inset-6 border border-cyan-400/15 rounded-full"></div>
-              </div>
-              
-              <div className="absolute -bottom-4 -left-4 md:-bottom-6 md:-left-6 lg:-bottom-8 lg:-left-8 w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-32 xl:h-32 border-2 md:border-3 lg:border-4 border-cyan-400/20 dark:border-cyan-500/15 rounded-full animate-spin-slow-reverse">
-                <div className="absolute inset-2 md:inset-3 lg:inset-4 border border-purple-400/15 rounded-full"></div>
-              </div>
-              
-              <div className="absolute top-4 right-8 md:top-6 md:right-12 w-4 h-4 md:w-6 md:h-6 lg:w-8 lg:h-8 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full blur-sm md:blur-md opacity-50 animate-pulse"></div>
-              <div className="absolute bottom-8 left-4 md:bottom-12 md:left-6 w-3 h-3 md:w-4 md:h-4 lg:w-6 lg:h-6 bg-gradient-to-r from-purple-400 to-blue-400 rounded-full blur-sm md:blur-md opacity-50 animate-pulse animation-delay-700"></div>
-              
-              <div className="absolute -inset-6 md:-inset-8 lg:-inset-12">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="relative w-full h-full animate-spin-slow-reverse">
-                    <div className="absolute inset-0 border border-blue-400/10 rounded-full"></div>
-                    <div className="absolute inset-2 md:inset-3 lg:inset-4 border border-cyan-400/10 rounded-full"></div>
-                    <div className="absolute inset-4 md:inset-6 lg:inset-8 border border-purple-400/10 rounded-full"></div>
+                    {/* Modern Decorative Circles */}
+                    <div className="absolute -top-4 -right-4 w-16 h-16 sm:w-20 sm:h-20 border-2 border-zugara-green/30 dark:border-zugara-orange/30 rounded-full animate-spin-slow"></div>
+                    <div className="absolute -bottom-4 -left-4 w-12 h-12 sm:w-16 sm:h-16 border-2 border-zugara-orange/30 dark:border-zugara-green/30 rounded-full animate-spin-slow-reverse"></div>
                   </div>
                 </div>
               </div>
@@ -129,12 +203,13 @@ export const Hero = () => {
           </div>
         </div>
 
+        {/* Scroll Indicator */}
         <div className="absolute bottom-6 md:bottom-8 left-1/2 transform -translate-x-1/2">
-          <a 
-            href="#about" 
-            className="group flex flex-col items-center text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-cyan-500 transition-colors"
+          <a
+            href="#about"
+            className="group flex flex-col items-center text-zugara-brown dark:text-zugara-cream/80 hover:text-zugara-green dark:hover:text-zugara-orange transition-colors"
           >
-            <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full p-1.5 md:p-2 group-hover:scale-110 transition-transform duration-300">
+            <div className="bg-white/80 dark:bg-zugara-dark/80 backdrop-blur-sm rounded-full p-1.5 md:p-2 group-hover:scale-110 transition-transform duration-300 border border-zugara-brown/20 dark:border-zugara-orange/20">
               <ArrowDown className="w-4 h-4 md:w-6 md:h-6 animate-bounce" />
             </div>
             <span className="text-xs md:text-sm mt-1 md:mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -144,10 +219,6 @@ export const Hero = () => {
         </div>
       </div>
       <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0) rotate(0deg); }
-          50% { transform: translateY(-10px) rotate(180deg); }
-        }
         @keyframes spin-slow {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
@@ -156,14 +227,11 @@ export const Hero = () => {
           from { transform: rotate(360deg); }
           to { transform: rotate(0deg); }
         }
-        .animate-float {
-          animation: float 8s ease-in-out infinite;
-        }
         .animate-spin-slow {
-          animation: spin-slow 25s linear infinite;
+          animation: spin-slow 20s linear infinite;
         }
         .animate-spin-slow-reverse {
-          animation: spin-slow-reverse 30s linear infinite;
+          animation: spin-slow-reverse 25s linear infinite;
         }
         .animate-blob {
           animation: blob 7s infinite;
@@ -171,28 +239,19 @@ export const Hero = () => {
         .animation-delay-2000 {
           animation-delay: 2s;
         }
-        .animation-delay-4000 {
-          animation-delay: 4s;
-        }
         @keyframes blob {
           0% { transform: translate(0px, 0px) scale(1); }
           33% { transform: translate(20px, -30px) scale(1.1); }
           66% { transform: translate(-10px, 10px) scale(0.9); }
           100% { transform: translate(0px, 0px) scale(1); }
         }
-        
-        /* تحسينات للشاشات الصغيرة جداً */
+
         @media (max-width: 320px) {
           .text-3xl {
             font-size: 1.75rem;
           }
-          .w-64.h-64 {
-            width: 14rem;
-            height: 14rem;
-          }
         }
-        
-        /* تحسينات للأجهزة اللوحية */
+
         @media (min-width: 768px) and (max-width: 1023px) {
           .flex-col-reverse {
             flex-direction: column-reverse;
@@ -201,17 +260,10 @@ export const Hero = () => {
             margin-top: 2.5rem;
           }
         }
-        
-        /* تحسينات للشاشات الكبيرة جداً */
+
         @media (min-width: 1920px) {
           .xl\:text-7xl {
             font-size: 5rem;
-          }
-          .xl\:w-\[32rem\] {
-            width: 36rem;
-          }
-          .xl\:h-\[32rem\] {
-            height: 36rem;
           }
         }
       `}</style>

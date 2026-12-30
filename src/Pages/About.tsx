@@ -1,35 +1,32 @@
-import { Code2, Database, Palette, User, Target, Award, Clock, GraduationCap, Briefcase, BookOpen, Network, Shield } from 'lucide-react';
+import { Code2, Database, Palette, User, Target, Clock, GraduationCap, Briefcase, BookOpen, Network, Shield, Trophy, Zap, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
-export const About = () => {
-  const [activeTab, setActiveTab] = useState('skills');
-  const { theme } = useTheme();
-
-  const skills = [
-    { 
-      name: 'Frontend Development', 
-      icon: Code2, 
+const skills = [
+    {
+      name: 'Frontend Development',
+      icon: Code2,
       description: 'React, JavaScript, TypeScript, Tailwind CSS, Bootstrap, Next.js',
-      color: 'from-purple-600 to-blue-600'
+      color: 'from-[#EA7200] to-[#FFB800]'
     },
-    { 
-      name: 'Mobile Developer', 
-      icon: Palette, 
+    {
+      name: 'Mobile Developer',
+      icon: Palette,
       description: 'Dart, Flutter, Firebase',
-      color: 'from-pink-600 to-rose-600'
+      color: 'from-[#EA7200] to-[#FFB800]'
     },
-    { 
-      name: 'IT Support & Help Desk', 
-      icon: Shield, 
+    {
+      name: 'IT Support & Help Desk',
+      icon: Shield,
       description: 'Windows Troubleshooting, Technical Support, System Maintenance, User Assistance',
-      color: 'from-green-600 to-emerald-600'
+      color: 'from-[#EA7200] to-[#FFB800]'
     },
-    { 
-      name: 'Networking & Infrastructure', 
-      icon: Network, 
+    {
+      name: 'Networking & Infrastructure',
+      icon: Network,
       description: 'Cisco Packet Tracer, Windows Server, Active Directory, DNS, DHCP, VMware',
-      color: 'from-orange-600 to-yellow-600'
+      color: 'from-[#EA7200] to-[#FFB800]'
     },
   ];
 
@@ -60,219 +57,255 @@ export const About = () => {
     },
   ];
 
+export const About = () => {
+  const { theme } = useTheme();
+  const [headerRef, headerVisible] = useScrollAnimation(0.1);
+  const [skillsRef, skillsVisible] = useScrollAnimation(0.1);
+  const [experienceRef, experienceVisible] = useScrollAnimation(0.1);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [currentSkillSlide, setCurrentSkillSlide] = useState(0);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % experiences.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + experiences.length) % experiences.length);
+  };
+
+  const nextSkillSlide = () => {
+    setCurrentSkillSlide((prev) => (prev + 1) % skills.length);
+  };
+
+  // Auto-slide every 5 seconds for experience
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextSlide();
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Auto-slide every 3 seconds for skills (mobile only)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextSkillSlide();
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <section id="about" className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-black transition-colors duration-500">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 sm:mb-16 lg:mb-20 animate-fade-in-up">
-          <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-gradient-to-r from-purple-500/10 to-blue-500/10 dark:from-purple-600/10 dark:to-blue-600/10 rounded-full border border-purple-400/30 dark:border-purple-500/30">
-            <User className="w-4 h-4 text-purple-500 dark:text-purple-400" />
-            <span className="text-sm font-medium text-purple-600 dark:text-purple-300">
+    <section id="about" className="relative py-16 sm:py-20 lg:py-24 bg-zugara-cream dark:bg-zugara-dark transition-colors duration-500 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-zugara-green/20 via-zugara-orange/10 to-zugara-brown/20 dark:from-zugara-green/10 dark:via-zugara-orange/5 dark:to-zugara-brown/10 rounded-full blur-xl md:blur-3xl animate-blob"></div>
+        <div className="absolute -bottom-1/2 -right-1/2 w-full h-full bg-gradient-to-tl from-zugara-brown/20 via-zugara-green/10 to-zugara-orange/20 dark:from-zugara-brown/10 dark:via-zugara-green/5 dark:to-zugara-orange/10 rounded-full blur-xl md:blur-3xl animate-blob animation-delay-2000"></div>
+        <div className="absolute top-1/2 left-1/3 w-40 h-40 md:w-64 md:h-64 bg-gradient-to-r from-zugara-orange/10 to-zugara-brown/10 dark:from-zugara-orange/5 dark:to-zugara-brown/5 rounded-full blur-lg md:blur-2xl animate-blob animation-delay-4000"></div>
+      </div>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div ref={headerRef} className={`text-center mb-12 sm:mb-16 lg:mb-20 ${headerVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
+          <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-gradient-to-r from-zugara-green/10 to-zugara-orange/10 dark:from-zugara-green/10 dark:to-zugara-orange/10 rounded-full border border-zugara-green/30 dark:border-zugara-orange/30">
+            <User className="w-4 h-4 text-zugara-green dark:text-zugara-orange" />
+            <span className="text-sm font-medium text-zugara-green dark:text-zugara-orange">
               About Me
             </span>
           </div>
-          
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 text-gray-800 dark:text-white">
-            Let Me <span className="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 dark:from-purple-400 dark:via-pink-400 dark:to-blue-400 bg-clip-text text-transparent">Introduce</span> Myself
+
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 text-zugara-dark dark:text-zugara-cream">
+            Let Me <span className="bg-gradient-to-r from-zugara-green via-zugara-orange to-zugara-brown dark:from-zugara-green dark:via-zugara-orange dark:to-zugara-brown bg-clip-text text-transparent">Introduce</span> Myself
           </h2>
+
+          <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-zugara-green to-zugara-orange mx-auto mb-6 sm:mb-8"></div>
           
-          <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto mb-6 sm:mb-8"></div>
-          
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-5xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-zugara-brown dark:text-zugara-cream/80 max-w-5xl mx-auto leading-relaxed">
             I'm Mohamed Firas Alfarra, IT Support / Help Desk-focused Computer Science graduate with hands-on experience in Windows troubleshooting, networking,
             Cisco Packet Tracer, Windows Server, Active Directory, DNS, DHCP, and VMware.
-            I also have 2+ years of professional experience in Front-End Development and UI/UX, working with React.js, Vue.js, Nuxt.js, Flutter, and modern web technologies.
+            I also have 3+ years of professional experience in Front-End Development and UI/UX, working with React.js, Vue.js, Nuxt.js, Flutter, and modern web technologies.
              This background has strengthened my problem-solving skills, attention to detail, and ability to understand and support users from both technical and practical perspectives.
-            Currently seeking opportunities in IT Support or Junior IT roles where I can apply my networking and systems knowledge while continuing 
+            Currently seeking opportunities in IT Support or Junior IT roles where I can apply my networking and systems knowledge while continuing
             to grow professionally in IT infrastructure and technical support.
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
-          <div className="lg:w-2/5 animate-fade-in-up">
-          
-            <div className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-xl sm:rounded-2xl p-6 border border-gray-200/50 dark:border-gray-700/50 shadow-lg">
-              <h3 className="text-xl font-bold mb-6 text-gray-800 dark:text-white flex items-center gap-2">
-                <User className="w-5 h-5 text-purple-500 dark:text-purple-400" />
-                Personal Information
-              </h3>
-              
-              <div className="space-y-5">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-gradient-to-r from-purple-500/10 to-blue-500/10 dark:from-purple-600/10 dark:to-blue-600/10 rounded-lg flex items-center justify-center">
-                    <User className="w-5 h-5 text-purple-500 dark:text-purple-400" />
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">Full Name</div>
-                    <div className="font-medium text-gray-800 dark:text-white">Mohamed Firas Alfarra</div>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-gradient-to-r from-purple-500/10 to-blue-500/10 dark:from-purple-600/10 dark:to-blue-600/10 rounded-lg flex items-center justify-center">
-                    <Target className="w-5 h-5 text-purple-500 dark:text-purple-400" />
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">Specialization</div>
-                    <div className="font-medium text-gray-800 dark:text-white">IT Support, Networking & Frontend Development</div>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-gradient-to-r from-purple-500/10 to-blue-500/10 dark:from-purple-600/10 dark:to-blue-600/10 rounded-lg flex items-center justify-center">
-                    <Clock className="w-5 h-5 text-purple-500 dark:text-purple-400" />
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">Experience</div>
-                    <div className="font-medium text-gray-800 dark:text-white">2+ Years Professional Experience</div>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-gradient-to-r from-purple-500/10 to-blue-500/10 dark:from-purple-600/10 dark:to-blue-600/10 rounded-lg flex items-center justify-center">
-                    <GraduationCap className="w-5 h-5 text-purple-500 dark:text-purple-400" />
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">Education</div>
-                    <div className="font-medium text-gray-800 dark:text-white">Computer Science Graduate</div>
+        {/* Skills Section */}
+        <div ref={skillsRef} className={`mt-16 sm:mt-20 ${skillsVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
+          <div className="text-center mb-8 sm:mb-12">
+            <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-gradient-to-r from-zugara-green/10 to-zugara-orange/10 dark:from-zugara-green/10 dark:to-zugara-orange/10 rounded-full border border-zugara-green/30 dark:border-zugara-orange/30">
+              <Zap className="w-4 h-4 text-zugara-green dark:text-zugara-orange" />
+              <span className="text-sm font-medium text-zugara-green dark:text-zugara-orange">
+                My Skills
+              </span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-zugara-dark dark:text-zugara-cream mb-4">
+              Technical <span className="bg-gradient-to-r from-zugara-green to-zugara-orange dark:from-zugara-green dark:to-zugara-orange bg-clip-text text-transparent">Expertise</span>
+            </h3>
+            <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-zugara-green to-zugara-orange mx-auto"></div>
+          </div>
+
+          {/* Mobile Carousel */}
+          <div className="sm:hidden overflow-hidden">
+            <div
+              className="flex transition-transform duration-500 ease-in-out"
+              style={{ transform: `translateX(-${currentSkillSlide * 100}%)` }}
+            >
+              {skills.map((skill, index) => (
+                <div key={skill.name} className="w-full flex-shrink-0 px-2">
+                  <div
+                    className="group relative p-6 bg-white/70 dark:bg-zugara-dark/70 backdrop-blur-sm rounded-2xl border border-zugara-brown/30 dark:border-zugara-orange/30 hover:border-zugara-green/50 dark:hover:border-zugara-orange/50 hover:shadow-2xl transition-all duration-500 overflow-hidden"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#EA7200]/10 to-[#FFB800]/10 opacity-0 group-hover:opacity-10 transition-opacity duration-500"></div>
+                    <div className="relative z-10 w-16 h-16 icon-btn-colored rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-lg">
+                      <skill.icon className="text-white w-8 h-8" />
+                    </div>
+                    <div className="relative z-10 text-center">
+                      <h3 className="text-lg font-bold mb-2 text-zugara-dark dark:text-zugara-cream group-hover:text-zugara-green dark:group-hover:text-zugara-orange transition-colors">
+                        {skill.name}
+                      </h3>
+                      <p className="text-sm text-zugara-brown dark:text-zugara-cream/80 leading-relaxed">
+                        {skill.description}
+                      </p>
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#EA7200] to-[#FFB800] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
                   </div>
                 </div>
-              </div>
+              ))}
+            </div>
+            {/* Dots for mobile */}
+            <div className="flex justify-center gap-2 mt-6">
+              {skills.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentSkillSlide(index)}
+                  className={`h-3 rounded-full transition-all duration-300 ${
+                    currentSkillSlide === index
+                      ? 'w-8 bg-gradient-to-r from-zugara-green to-zugara-orange'
+                      : 'w-3 bg-zugara-brown/30 dark:bg-zugara-orange/30 hover:bg-zugara-green dark:hover:bg-zugara-orange'
+                  }`}
+                  aria-label={`Go to skill ${index + 1}`}
+                />
+              ))}
             </div>
           </div>
 
-          <div className="lg:w-3/5">
-            <div className="flex flex-wrap gap-2 mb-8">
-              <button
-                onClick={() => setActiveTab('skills')}
-                className={`px-5 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2 ${
-                  activeTab === 'skills'
-                    ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg'
-                    : 'bg-white/50 dark:bg-gray-800/50 text-gray-700 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-700'
-                }`}
+          {/* Desktop Grid */}
+          <div className="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {skills.map((skill, index) => (
+              <div
+                key={skill.name}
+                className="group relative p-6 bg-white/70 dark:bg-zugara-dark/70 backdrop-blur-sm rounded-2xl border border-zugara-brown/30 dark:border-zugara-orange/30 hover:border-zugara-green/50 dark:hover:border-zugara-orange/50 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 overflow-hidden"
+                style={{ animationDelay: `${index * 100}ms` }}
               >
-                <Code2 className="w-4 h-4" />
-                Skills
-              </button>
-              <button
-                onClick={() => setActiveTab('experience')}
-                className={`px-5 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2 ${
-                  activeTab === 'experience'
-                    ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg'
-                    : 'bg-white/50 dark:bg-gray-800/50 text-gray-700 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-700'
-                }`}
-              >
-                <Briefcase className="w-4 h-4" />
-                Experience
-              </button>
-            </div>
-
-            <div className="animate-fade-in">
-              {activeTab === 'skills' && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {skills.map((skill, index) => (
-                    <div
-                      key={skill.name}
-                      className="group p-5 sm:p-6 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-xl border border-gray-200/50 dark:border-gray-700/50 hover:border-purple-400/30 dark:hover:border-purple-500/30 hover:shadow-xl transition-all duration-500 hover:scale-[1.02]"
-                    >
-                      <div className="flex items-start gap-4 mb-4">
-                        <div className={`w-12 h-12 bg-gradient-to-r ${skill.color} rounded-lg flex items-center justify-center flex-shrink-0`}>
-                          <skill.icon className="text-white w-6 h-6" />
-                        </div>
-                        <div className="flex-1">
-                          <h3 className="text-lg font-bold mb-1 text-gray-800 dark:text-white">
-                            {skill.name}
-                          </h3>
-                          <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                            {skill.description}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
+                <div className="absolute inset-0 bg-gradient-to-br from-[#EA7200]/10 to-[#FFB800]/10 opacity-0 group-hover:opacity-10 transition-opacity duration-500"></div>
+                <div className="relative z-10 w-16 h-16 icon-btn-colored rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-lg">
+                  <skill.icon className="text-white w-8 h-8" />
                 </div>
-              )}
+                <div className="relative z-10 text-center">
+                  <h3 className="text-lg font-bold mb-2 text-zugara-dark dark:text-zugara-cream group-hover:text-zugara-green dark:group-hover:text-zugara-orange transition-colors">
+                    {skill.name}
+                  </h3>
+                  <p className="text-sm text-zugara-brown dark:text-zugara-cream/80 leading-relaxed">
+                    {skill.description}
+                  </p>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#EA7200] to-[#FFB800] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+              </div>
+            ))}
+          </div>
+        </div>
 
-              {activeTab === 'experience' && (
-                <div className="space-y-6">
-                  {experiences.map((exp, index) => (
-                    <div 
-                      key={index}
-                      className="group p-5 sm:p-6 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-xl border border-gray-200/50 dark:border-gray-700/50 hover:border-purple-400/30 dark:hover:border-purple-500/30 hover:shadow-xl transition-all duration-500 hover:scale-[1.02]"
-                    >
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+        {/* Experience Section */}
+        <div ref={experienceRef} className={`mt-16 sm:mt-20 ${experienceVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
+          <div className="text-center mb-8 sm:mb-12">
+            <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-gradient-to-r from-zugara-orange/10 to-zugara-brown/10 dark:from-zugara-orange/10 dark:to-zugara-brown/10 rounded-full border border-zugara-orange/30 dark:border-zugara-brown/30">
+              <Trophy className="w-4 h-4 text-zugara-orange dark:text-zugara-brown" />
+              <span className="text-sm font-medium text-zugara-orange dark:text-zugara-brown">
+                My Journey
+              </span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-zugara-dark dark:text-zugara-cream mb-4">
+              Work <span className="bg-gradient-to-r from-zugara-orange to-zugara-brown dark:from-zugara-orange dark:to-zugara-brown bg-clip-text text-transparent">Experience</span>
+            </h3>
+            <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-zugara-orange to-zugara-brown mx-auto"></div>
+          </div>
+
+          <div className="relative">
+            <div className="overflow-hidden">
+              <div
+                className="flex transition-transform duration-500 ease-in-out"
+                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+              >
+                {experiences.map((exp, index) => (
+                  <div key={index} className="w-full flex-shrink-0 px-2">
+                    <div className="group p-6 sm:p-8 bg-white/70 dark:bg-zugara-dark/70 backdrop-blur-sm rounded-2xl border border-zugara-brown/30 dark:border-zugara-orange/30 hover:border-zugara-orange/50 dark:hover:border-zugara-brown/50 hover:shadow-2xl transition-all duration-500 max-w-4xl mx-auto">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 mb-6">
                         <div className="flex-1">
-                          <div className="inline-block px-3 py-1 bg-gradient-to-r from-purple-500/10 to-blue-500/10 dark:from-purple-600/10 dark:to-blue-600/10 rounded-full border border-purple-400/30 dark:border-purple-500/30 mb-3">
-                            <span className="text-sm font-medium text-purple-600 dark:text-purple-400">{exp.year}</span>
+                          <div className="inline-block px-4 py-2 bg-gradient-to-r from-zugara-orange/20 to-zugara-brown/20 dark:from-zugara-orange/20 dark:to-zugara-brown/20 rounded-full border border-zugara-orange/50 dark:border-zugara-brown/50 mb-4">
+                            <span className="text-sm font-semibold text-zugara-orange dark:text-zugara-brown">{exp.year}</span>
                           </div>
-                          <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-1">{exp.title}</h3>
-                          <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{exp.company}</div>
+                          <h3 className="text-xl sm:text-2xl font-bold text-zugara-dark dark:text-zugara-cream mb-2 group-hover:text-zugara-orange dark:group-hover:text-zugara-brown transition-colors">{exp.title}</h3>
+                          <div className="text-base font-medium text-zugara-brown dark:text-zugara-cream/80 mb-3">{exp.company}</div>
                         </div>
-                        <div className="w-10 h-10 bg-gradient-to-r from-purple-500/10 to-blue-500/10 dark:from-purple-600/10 dark:to-blue-600/10 rounded-lg flex items-center justify-center">
-                          <Briefcase className="w-5 h-5 text-purple-500 dark:text-purple-400" />
+                        <div className="w-14 h-14 bg-gradient-to-r from-zugara-orange/20 to-zugara-brown/20 dark:from-zugara-orange/20 dark:to-zugara-brown/20 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                          <Briefcase className="w-7 h-7 text-zugara-orange dark:text-zugara-brown" />
                         </div>
                       </div>
-                      <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                      <p className="text-zugara-brown dark:text-zugara-cream/80 text-base leading-relaxed">
                         {exp.description}
                       </p>
                     </div>
-                  ))}
-                </div>
-              )}
+                  </div>
+                ))}
+              </div>
             </div>
 
-           
-          </div>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mt-12 sm:mt-16">
-          {[
-            { number: '8+', label: 'Projects Completed', icon: Code2 },
-            { number: '7+', label: 'Happy Clients', icon: User },
-            { number: '2+', label: 'Years Experience', icon: Clock },
-          ].map((stat, index) => {
-            const Icon = stat.icon;
-            return (
-              <div
-                key={index}
-                className="text-center p-4 sm:p-6 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-xl border border-gray-200/50 dark:border-gray-700/50 hover:shadow-lg transition-all duration-300 group"
+            {/* Navigation Buttons */}
+            <div className="flex justify-center gap-4 mt-8">
+              <button
+                onClick={prevSlide}
+                className="btn-primary icon-btn-circle"
+                aria-label="Previous"
               >
-                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-purple-500/10 to-blue-500/10 dark:from-purple-600/10 dark:to-blue-600/10 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-purple-500 dark:text-purple-400" />
-                </div>
-                <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-                  {stat.number}
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">{stat.label}</div>
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <div className="flex items-center gap-2">
+                {experiences.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentSlide(index)}
+                    className={`h-3 rounded-full transition-all duration-300 ${
+                      currentSlide === index
+                        ? 'w-8 bg-gradient-to-r from-zugara-orange to-zugara-brown'
+                        : 'w-3 bg-zugara-brown/30 dark:bg-zugara-orange/30 hover:bg-zugara-orange dark:hover:bg-zugara-brown'
+                    }`}
+                    aria-label={`Go to slide ${index + 1}`}
+                  />
+                ))}
               </div>
-            );
-          })}
+              <button
+                onClick={nextSlide}
+                className="btn-primary icon-btn-circle"
+                aria-label="Next"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       <style>{`
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
+        @keyframes blob {
+          0% { transform: translate(0px, 0px) scale(1); }
+          33% { transform: translate(20px, -30px) scale(1.1); }
+          66% { transform: translate(-10px, 10px) scale(0.9); }
+          100% { transform: translate(0px, 0px) scale(1); }
         }
-        @keyframes fade-in {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
+        .animate-blob {
+          animation: blob 7s infinite;
         }
-        .animate-fade-in-up {
-          animation: fade-in-up 0.8s ease-out forwards;
+        .animation-delay-2000 {
+          animation-delay: 2s;
         }
-        .animate-fade-in {
-          animation: fade-in 0.5s ease-out forwards;
+        .animation-delay-4000 {
+          animation-delay: 4s;
         }
-        
         @media (max-width: 320px) {
           .text-3xl {
             font-size: 1.75rem;
@@ -280,18 +313,6 @@ export const About = () => {
           .px-4 {
             padding-left: 1rem;
             padding-right: 1rem;
-          }
-        }
-        
-        @media (min-width: 768px) and (max-width: 1023px) {
-          .lg\:flex-row {
-            flex-direction: column;
-          }
-          .lg\:w-2\/5 {
-            width: 100%;
-          }
-          .lg\:w-3\/5 {
-            width: 100%;
           }
         }
       `}</style>

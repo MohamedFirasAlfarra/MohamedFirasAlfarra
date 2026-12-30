@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone, Send, Github, Linkedin, Twitter, Instagram, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -7,6 +8,9 @@ export const Contact = () => {
     email: '',
     message: '',
   });
+  const [headerRef, headerVisible] = useScrollAnimation(0.1);
+  const [contactInfoRef, contactInfoVisible] = useScrollAnimation(0.1);
+  const [formRef, formVisible] = useScrollAnimation(0.1);
 
   const [status, setStatus] = useState<'idle' | 'success' | 'error' | 'sending'>('idle');
 
@@ -64,21 +68,26 @@ export const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-white dark:bg-gray-900 transition-colors duration-300">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16 animate-fade-in-up">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+    <section id="contact" className="relative py-20 bg-zugara-cream dark:bg-zugara-dark transition-colors duration-300 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-zugara-green/20 via-zugara-orange/10 to-zugara-brown/20 dark:from-zugara-green/10 dark:via-zugara-orange/5 dark:to-zugara-brown/10 rounded-full blur-xl md:blur-3xl animate-blob"></div>
+        <div className="absolute -bottom-1/2 -right-1/2 w-full h-full bg-gradient-to-tl from-zugara-brown/20 via-zugara-green/10 to-zugara-orange/20 dark:from-zugara-brown/10 dark:via-zugara-green/5 dark:to-zugara-orange/10 rounded-full blur-xl md:blur-3xl animate-blob animation-delay-2000"></div>
+        <div className="absolute top-1/2 left-1/3 w-40 h-40 md:w-64 md:h-64 bg-gradient-to-r from-zugara-orange/10 to-zugara-brown/10 dark:from-zugara-orange/5 dark:to-zugara-brown/5 rounded-full blur-lg md:blur-2xl animate-blob animation-delay-4000"></div>
+      </div>
+      <div className="container mx-auto px-6 relative z-10">
+        <div ref={headerRef} className={`text-center mb-16 ${headerVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-zugara-dark dark:text-zugara-cream">
             Get In Touch
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-cyan-600 mx-auto mb-6"></div>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+          <div className="w-20 h-1 bg-gradient-to-r from-zugara-green to-zugara-orange mx-auto mb-6"></div>
+          <p className="text-lg text-zugara-brown dark:text-zugara-cream/80 max-w-3xl mx-auto">
             Have a project in mind? Let's work together to bring your ideas to life
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          <div className="animate-fade-in-up">
-            <h3 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+          <div ref={contactInfoRef} className={`${contactInfoVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
+            <h3 className="text-2xl font-bold mb-6 text-zugara-dark dark:text-zugara-cream">
               Contact Information
             </h3>
 
@@ -89,21 +98,29 @@ export const Contact = () => {
                   href={item.href}
                   target={item.href.startsWith('http') ? '_blank' : undefined}
                   rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg hover:shadow-md transition-all duration-300 hover:scale-105"
+                  className="group relative flex items-center gap-4 p-5 bg-white dark:bg-zugara-dark/50 rounded-2xl border-2 border-zugara-brown/20 dark:border-zugara-orange/20 hover:border-zugara-orange/50 dark:hover:border-zugara-orange/50 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] overflow-hidden"
                 >
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div className="absolute inset-0 bg-gradient-to-r from-zugara-orange/5 to-zugara-brown/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="relative w-14 h-14 icon-btn-colored rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
                     <item.icon className="text-white" size={24} />
                   </div>
-                  <div>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">{item.label}</p>
-                    <p className="font-semibold text-gray-900 dark:text-white">{item.value}</p>
+                  <div className="relative flex-1">
+                    <p className="text-xs font-semibold text-zugara-brown dark:text-zugara-cream/70 uppercase tracking-wider mb-1">{item.label}</p>
+                    <p className="text-base font-bold text-zugara-dark dark:text-zugara-cream group-hover:text-zugara-orange dark:group-hover:text-zugara-orange transition-colors">{item.value}</p>
+                  </div>
+                  <div className="relative opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-[-10px] group-hover:translate-x-0">
+                    <div className="w-8 h-8 bg-zugara-orange/10 dark:bg-zugara-orange/20 rounded-lg flex items-center justify-center">
+                      <svg className="w-4 h-4 text-zugara-orange dark:text-zugara-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
                   </div>
                 </a>
               ))}
             </div>
 
             <div className="mb-8">
-              <h4 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
+              <h4 className="text-xl font-bold mb-4 text-zugara-dark dark:text-zugara-cream">
                 Follow Me
               </h4>
               <div className="flex gap-4">
@@ -113,20 +130,25 @@ export const Contact = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-12 h-12 bg-gray-50 dark:bg-gray-800 rounded-lg flex items-center justify-center hover:text-white transition-all duration-300 hover:scale-110 ${social.label === 'WhatsApp' ? 'hover:bg-gradient-to-br hover:from-green-600 hover:to-green-700' : 'hover:bg-gradient-to-br hover:from-blue-600 hover:to-cyan-600'}`}
+                    className={`social-icon-container w-12 h-12 bg-white dark:bg-zugara-dark/50 rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110`}
                     aria-label={social.label}
                   >
-                    <social.icon size={24} />
+                    <social.icon size={24} className={
+                      social.label === 'WhatsApp' ? 'social-icon-whatsapp' :
+                      social.label === 'Instagram' ? 'social-icon-instagram' :
+                      social.label === 'LinkedIn' ? 'social-icon-linkedin' :
+                      social.label === 'GitHub' ? 'social-icon-github' : ''
+                    } />
                   </a>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="animate-fade-in-up animation-delay-200">
+          <div ref={formRef} className={`${formVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label htmlFor="name" className="block text-sm font-semibold mb-2 text-gray-900 dark:text-white">
+                <label htmlFor="name" className="block text-sm font-semibold mb-2 text-zugara-dark dark:text-zugara-cream">
                   Your Name
                 </label>
                 <input
@@ -136,13 +158,13 @@ export const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-cyan-500 text-gray-900 dark:text-white transition-colors"
+                  className="w-full px-4 py-3 bg-white dark:bg-zugara-dark/50 border border-zugara-brown/30 dark:border-zugara-orange/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-zugara-green dark:focus:ring-zugara-orange text-zugara-dark dark:text-zugara-cream transition-colors"
                   placeholder="Mohamed Firas Alfarra"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-semibold mb-2 text-gray-900 dark:text-white">
+                <label htmlFor="email" className="block text-sm font-semibold mb-2 text-zugara-dark dark:text-zugara-cream">
                   Your Email
                 </label>
                 <input
@@ -152,13 +174,13 @@ export const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-cyan-500 text-gray-900 dark:text-white transition-colors"
+                  className="w-full px-4 py-3 bg-white dark:bg-zugara-dark/50 border border-zugara-brown/30 dark:border-zugara-orange/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-zugara-green dark:focus:ring-zugara-orange text-zugara-dark dark:text-zugara-cream transition-colors"
                   placeholder="mohamedfirasalfarra@gmail.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-semibold mb-2 text-gray-900 dark:text-white">
+                <label htmlFor="message" className="block text-sm font-semibold mb-2 text-zugara-dark dark:text-zugara-cream">
                   Your Message
                 </label>
                 <textarea
@@ -168,7 +190,7 @@ export const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={6}
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-cyan-500 text-gray-900 dark:text-white transition-colors resize-none"
+                  className="w-full px-4 py-3 bg-white dark:bg-zugara-dark/50 border border-zugara-brown/30 dark:border-zugara-orange/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-zugara-green dark:focus:ring-zugara-orange text-zugara-dark dark:text-zugara-cream transition-colors resize-none"
                   placeholder="Tell me about your project..."
                 />
               </div>
@@ -176,20 +198,20 @@ export const Contact = () => {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {status === 'sending' ? 'Sending...' : 'Send Message'}
                 {status !== 'sending' && <Send size={20} />}
               </button>
 
               {status === 'success' && (
-                <div className="p-4 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-lg text-center font-semibold">
+                <div className="p-4 bg-zugara-green/10 dark:bg-zugara-green/30 text-zugara-green dark:text-zugara-green rounded-lg text-center font-semibold">
                   Message sent successfully!
                 </div>
               )}
 
               {status === 'error' && (
-                <div className="p-4 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded-lg text-center font-semibold">
+                <div className="p-4 bg-zugara-orange/10 dark:bg-zugara-orange/30 text-zugara-orange dark:text-zugara-orange rounded-lg text-center font-semibold">
                   Failed to send message. Please try again.
                 </div>
               )}
@@ -197,6 +219,23 @@ export const Contact = () => {
           </div>
         </div>
       </div>
+      <style>{`
+        @keyframes blob {
+          0% { transform: translate(0px, 0px) scale(1); }
+          33% { transform: translate(20px, -30px) scale(1.1); }
+          66% { transform: translate(-10px, 10px) scale(0.9); }
+          100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+      `}</style>
     </section>
   );
 };
